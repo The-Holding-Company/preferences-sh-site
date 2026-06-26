@@ -20,7 +20,7 @@ services:
       traefik.http.routers.preferences-sh-site.tls.certresolver: "letsencrypt"
       traefik.http.services.preferences-sh-site.loadbalancer.server.port: "80"
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost/healthz"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
       interval: 30s
       timeout: 5s
       retries: 3
