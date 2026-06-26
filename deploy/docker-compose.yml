@@ -1,0 +1,30 @@
+# preferences.sh — static single-page site served by nginx behind shared Traefik (traefik_net).
+# The ../public directory is bind-mounted read-only; edits go live on next request.
+
+services:
+  preferences-sh-site:
+    image: nginx:alpine
+    container_name: preferences-sh-site
+    restart: unless-stopped
+    volumes:
+      - ../public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - traefik_net
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "traefik_net"
+      traefik.http.routers.preferences-sh-site.rule: "Host(`preferences.sh`) || Host(`www.preferences.sh`)"
+      traefik.http.routers.preferences-sh-site.entrypoints: "websecure"
+      traefik.http.routers.preferences-sh-site.tls: "true"
+      traefik.http.routers.preferences-sh-site.tls.certresolver: "letsencrypt"
+      traefik.http.services.preferences-sh-site.loadbalancer.server.port: "80"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  traefik_net:
+    external: true

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>preferences.sh — one file every agent reads before talking to you</title>
+<meta name="description" content="preferences.sh is a portable, signed preferences manifest. Declare how AI assistants, agents, and services should treat you — tone, format, routing, privacy, contact — in one TOML file every client can fetch.">
+<link rel="canonical" href="https://preferences.sh/">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:title" content="preferences.sh — one file every agent reads before talking to you">
+<meta property="og:description" content="Declare your preferences once. Every agent honors them.">
+<meta property="og:url" content="https://preferences.sh/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "preferences.sh",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "url": "https://preferences.sh/",
+  "publisher": {"@type": "Organization", "name": "The Holding Company", "url": "https://holdingco.com"},
+  "description": "Universal user-preferences manifest for AI agents and services. Portable, signed, machine-readable.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="preferences.sh home">
+    <span class="brand-mark" aria-hidden="true">$</span>
+    <span class="brand-word">preferences<span class="brand-dot">.sh</span></span>
+  </a>
+  <nav class="site-nav">
+    <a href="#manifest">Manifest</a>
+    <a href="#serve">Serve</a>
+    <a href="#consume">Consume</a>
+    <a href="#roadmap">Roadmap</a>
+    <a class="cta-link" href="#access">Claim a handle</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">User Agency Web · preferences manifest</p>
+    <h1>One file.<br>Every agent reads it.</h1>
+    <p class="lede">
+      Tone, format, model routing, privacy posture, contact channels, working
+      hours, accessibility — declare them once in <code>preferences.toml</code>,
+      sign it, publish it. Any AI assistant, agent, or service can fetch it
+      before the first token and behave like it already knows you.
+    </p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#access">Claim your handle</a>
+      <a class="btn ghost" href="#manifest">See the manifest</a>
+    </div>
+    <p class="meta">Part of the User Agency Web. Companion to <a href="https://about-me.md">about-me.md</a>, <a href="https://username.md">username.md</a>, <a href="https://finger.md">finger.md</a>.</p>
+  </div>
+</section>
+
+<section id="problem" class="band">
+  <div class="band-inner two-col">
+    <div>
+      <h2>Every agent re-asks the same questions</h2>
+      <p>
+        Every new chatbot, copilot, scheduler, and shopping agent restarts at
+        zero. "Do you want bullet points?" "Which model?" "Can I email you?"
+        "Is screen-reader output OK?" You answer the same setup wizard a
+        hundred times — and the answers never travel with you.
+      </p>
+    </div>
+    <div>
+      <h2>What preferences.sh does</h2>
+      <ul class="check-list">
+        <li>One <code>preferences.toml</code> file describes how you want to be treated.</li>
+        <li>Hosted at <code>your-domain/.well-known/preferences.toml</code> or <code>preferences.sh/&lt;handle&gt;</code>.</li>
+        <li>Optionally signed with the same key as your <a href="https://finger.md">finger.md</a> presence record.</li>
+        <li>Any agent fetches it pre-flight and adapts — no setup wizard, no drift.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="manifest" class="band band-tinted">
+  <div class="band-inner">
+    <h2>The manifest</h2>
+    <p class="lede-sm">
+      Plain TOML. Versioned. Forward-compatible. Sections are independent —
+      omit any you don't care about; agents fall back to their defaults for
+      anything absent.
+    </p>
+
+    <div class="card">
+      <p class="card-eyebrow">preferences.toml</p>
+<pre><code>schema = "https://preferences.sh/schema/v1"
+handle = "cbergeron"
+updated = "2026-06-26T15:00:00Z"
+
+[identity]
+about    = "https://about-me.md/cbergeron"
+username = "https://username.md/cbergeron"
+finger   = "https://finger.md/cbergeron"
+
+[communication]
+tone        = "concise, direct, dry"
+formality   = "low"
+emoji       = "never"
+length      = "short-by-default"
+languages   = ["en"]
+explain_jargon = false
+
+[format]
+markdown    = true
+code_blocks = "fenced"
+tables      = "ok"
+diagrams    = "mermaid,d2"
+units       = "metric,imperial-when-US"
+
+[routing]
+prefer_models  = ["claude-opus-4-7", "claude-sonnet-4-6"]
+avoid_models   = []
+local_first    = true        # try on-prem before cloud
+max_latency_ms = 3000
+
+[privacy]
+training_opt_in  = false
+log_retention    = "30d"
+share_with       = ["anthropic"]
+do_not_share     = ["resume", "address"]
+
+[contact]
+primary   = "slack:@cbergeron"
+escalate  = "pagerduty:cbergeron"
+office_hours = "Mon-Fri 09:00-18:00 America/Los_Angeles"
+async_ok  = true
+
+[accessibility]
+screen_reader = false
+high_contrast = false
+reduce_motion = true
+
+[signature]
+algo   = "ed25519"
+key    = "did:web:finger.md:cbergeron#key-1"
+value  = "z3X9...truncated..."
+</code></pre>
+    </div>
+
+    <p class="muted">
+      Schema lives at <code>preferences.sh/schema/v1</code>. New sections are
+      additive — clients ignore what they don't know.
+    </p>
+  </div>
+</section>
+
+<section id="serve" class="band">
+  <div class="band-inner">
+    <h2>Three ways to publish</h2>
+
+    <div class="channel-grid">
+      <article class="channel highlight">
+        <span class="ch-icon" aria-hidden="true">⌘</span>
+        <h3>Your own domain</h3>
+        <p>Drop the file at <code>/.well-known/preferences.toml</code>. Discovery is automatic; you keep custody.</p>
+        <p class="ch-route"><code>https://example.com/.well-known/preferences.toml</code></p>
+      </article>
+
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">@</span>
+        <h3>Hosted handle</h3>
+        <p>Don't have a domain? Get <code>preferences.sh/&lt;handle&gt;</code> and update it via web UI or API.</p>
+        <p class="ch-route"><code>https://preferences.sh/cbergeron</code></p>
+      </article>
+
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">git</span>
+        <h3>From a git repo</h3>
+        <p>Point us at a public repo; we mirror <code>preferences.toml</code> on every push via webhook.</p>
+        <p class="ch-route"><code>github.com/&lt;org&gt;/preferences</code></p>
+      </article>
+    </div>
+
+    <p class="muted">
+      Every published manifest is content-addressed and cached for 5 minutes.
+      Bump <code>updated</code> to force re-fetch downstream.
+    </p>
+  </div>
+</section>
+
+<section id="consume" class="band band-tinted">
+  <div class="band-inner">
+    <h2>Pulling a manifest</h2>
+    <p class="lede-sm">
+      Resolution is one HTTPS GET. The response is TOML with an optional
+      signature block — verify it against the public key advertised by the
+      handle's <a href="https://finger.md">finger.md</a> record.
+    </p>
+
+    <div class="tabs">
+      <h3>Fetch + verify</h3>
+
+      <p class="tab-label">curl</p>
+<pre><code>curl -sS https://preferences.sh/cbergeron \
+  -H "Accept: application/toml" \
+  -o preferences.toml
+
+# Resolve the signing key from finger.md, then verify
+finger-verify --did did:web:finger.md:cbergeron preferences.toml</code></pre>
+
+      <p class="tab-label">Python</p>
+<pre><code>import httpx, tomllib
+
+r = httpx.get("https://preferences.sh/cbergeron",
+              headers={"Accept": "application/toml"})
+prefs = tomllib.loads(r.text)
+
+if prefs["communication"]["emoji"] == "never":
+    system_prompt += "\nDo not use emoji in responses."
+if "claude-opus-4-7" in prefs["routing"]["prefer_models"]:
+    pick_model = "claude-opus-4-7"</code></pre>
+
+      <p class="tab-label">Go</p>
+<pre><code>resp, _ := http.Get("https://preferences.sh/cbergeron")
+defer resp.Body.Close()
+
+var prefs Preferences
+toml.NewDecoder(resp.Body).Decode(&amp;prefs)
+
+if prefs.Privacy.TrainingOptIn == false {
+    ctx = context.WithValue(ctx, "x-no-train", "1")
+}</code></pre>
+    </div>
+
+    <p class="muted">
+      Agents that want zero-config: GET <code>preferences.sh/.well-known/resolver</code>
+      and post the user's handle — we return a normalized JSON view so you don't
+      need a TOML parser.
+    </p>
+  </div>
+</section>
+
+<section id="api" class="band">
+  <div class="band-inner">
+    <h2>Endpoints</h2>
+    <div class="api-grid">
+      <div>
+        <h3>Resolve</h3>
+        <code class="endpoint">GET /&lt;handle&gt;</code>
+        <p>Returns TOML by default; <code>Accept: application/json</code> returns normalized JSON.</p>
+      </div>
+      <div>
+        <h3>Publish</h3>
+        <code class="endpoint">PUT /&lt;handle&gt;</code>
+        <p>Bearer-authed write. Body is your full manifest; previous versions kept 30 days.</p>
+      </div>
+      <div>
+        <h3>Schema</h3>
+        <code class="endpoint">GET /schema/v1</code>
+        <p>JSON Schema for the manifest. Clients validate before sending.</p>
+      </div>
+      <div>
+        <h3>Webhook</h3>
+        <code class="endpoint">preferences.&lt;handle&gt;.updated</code>
+        <p>JetStream subject on the HoldingCo bus. Subscribe to react to changes in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosystem" class="band">
+  <div class="band-inner">
+    <h2>Where it fits</h2>
+    <p class="lede-sm">
+      preferences.sh is one leg of the User Agency Web — the open contract for
+      humans to declare themselves to autonomous software. Each sibling answers
+      a different question.
+    </p>
+
+    <div class="channel-grid">
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">i</span>
+        <h3><a href="https://about-me.md">about-me.md</a></h3>
+        <p><strong>Who are you?</strong> Long-form identity, bio, work, links.</p>
+      </article>
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">/u/</span>
+        <h3><a href="https://username.md">username.md</a></h3>
+        <p><strong>Where are you?</strong> Handle resolution across platforms.</p>
+      </article>
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">⎈</span>
+        <h3><a href="https://finger.md">finger.md</a></h3>
+        <p><strong>Is this really you?</strong> Signed presence + agent handshake.</p>
+      </article>
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">⚙</span>
+        <h3>preferences.sh</h3>
+        <p><strong>How do you want to be treated?</strong> Portable preferences manifest.</p>
+      </article>
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">↗</span>
+        <h3><a href="https://prioritizr.app">prioritizr.app</a></h3>
+        <p><strong>Which agent acts?</strong> Decision/router layer that consumes preferences.</p>
+      </article>
+      <article class="channel">
+        <span class="ch-icon" aria-hidden="true">⊞</span>
+        <h3><a href="https://classify.md">classify.md</a></h3>
+        <p><strong>What kind of thing is this?</strong> Multi-channel doc classifier.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" class="band band-tinted">
+  <div class="band-inner">
+    <h2>Status</h2>
+    <div class="roadmap">
+      <div class="rm-item done">
+        <span class="rm-tag">Shipped</span>
+        <h3>Schema v1 draft</h3>
+        <p>TOML manifest + JSON Schema; sections versioned independently.</p>
+      </div>
+      <div class="rm-item wip">
+        <span class="rm-tag">Building</span>
+        <h3>Resolver + hosted handles</h3>
+        <p>GET/PUT against <code>preferences.sh/&lt;handle&gt;</code>; backed by JetStream KV.</p>
+      </div>
+      <div class="rm-item next">
+        <span class="rm-tag">Next</span>
+        <h3>Signature verification</h3>
+        <p>did:web key resolution via <a href="https://finger.md">finger.md</a>; ed25519 default.</p>
+      </div>
+      <div class="rm-item later">
+        <span class="rm-tag">Later</span>
+        <h3>Agent SDKs</h3>
+        <p>Drop-in middleware for Anthropic, OpenAI, and MCP that injects preferences into every call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="band band-cta">
+  <div class="band-inner stack-center">
+    <h2>Want a handle?</h2>
+    <p class="lede-sm">
+      Tell us your handle and (if you have one) the domain you want
+      preferences served from. We'll mint write credentials and walk you
+      through the first manifest.
+    </p>
+    <p>
+      <a class="btn primary" href="mailto:hello@preferences.sh?subject=preferences.sh%20handle%20request">hello@preferences.sh</a>
+    </p>
+    <p class="muted">Part of <a href="https://holdingco.com">The Holding Company</a>. See more at <a href="https://start.holdingco.com">start.holdingco.com</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="brand-word">preferences<span class="brand-dot">.sh</span></p>
+      <p class="muted">Universal preferences manifest for the agentic web. Built by The Holding Company.</p>
+    </div>
+    <div>
+      <p class="footer-h">Build</p>
+      <ul>
+        <li><a href="https://github.com/The-Holding-Company/preferences-sh-site">preferences-sh-site</a></li>
+        <li><a href="/schema/v1">schema/v1</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/sitemap.xml">sitemap.xml</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Family</p>
+      <ul>
+        <li><a href="https://about-me.md">about-me.md</a></li>
+        <li><a href="https://username.md">username.md</a></li>
+        <li><a href="https://finger.md">finger.md</a></li>
+        <li><a href="https://prioritizr.app">prioritizr.app</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted small">© The Holding Company.</p>
+</footer>
+
+</body>
+</html>

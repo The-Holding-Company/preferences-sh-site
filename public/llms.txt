@@ -1,0 +1,47 @@
+# preferences.sh
+
+> A universal, machine-readable preferences manifest for the agentic web.
+> Declare how you want to be treated once; every AI assistant, agent, or
+> service can fetch it pre-flight and adapt.
+
+## Identity
+- Name: preferences.sh
+- URL: https://preferences.sh
+- Parent: The Holding Company (https://holdingco.com)
+- Status: Private beta
+- Contact: hello@preferences.sh
+
+## Family (User Agency Web)
+- about-me.md — who you are (long-form identity)
+- username.md — where you are (handle resolution)
+- finger.md   — is this really you (signed presence + handshake)
+- preferences.sh — how you want to be treated (THIS)
+- prioritizr.app — which agent acts (router/decision layer)
+- classify.md   — what kind of thing this is (multi-channel classifier)
+
+## Publishing
+- Self-hosted: GET https://<your-domain>/.well-known/preferences.toml
+- Hosted:      GET https://preferences.sh/<handle>
+- From git:    mirror preferences.toml from a public repo via webhook
+
+## Resolving
+- Default response: application/toml (schema v1)
+- Normalized JSON: Accept: application/json
+- Verification:    did:web key advertised by finger.md/<handle>
+
+## Endpoints
+- GET  /<handle>         — fetch manifest (TOML or JSON)
+- PUT  /<handle>         — publish manifest (bearer-authed)
+- GET  /schema/v1        — JSON Schema for validation
+- NATS preferences.<handle>.updated — change notification (JetStream)
+
+## Source
+- Site: https://github.com/The-Holding-Company/preferences-sh-site
+
+## Sibling sites
+- https://about-me.md
+- https://username.md
+- https://finger.md
+- https://prioritizr.app
+- https://classify.md
+- https://start.holdingco.com
