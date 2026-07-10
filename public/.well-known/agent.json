@@ -1,0 +1,27 @@
+{
+  "$schema": "https://finger.md/schemas/agent.json",
+  "issuer": "https://preferences.sh/",
+  "handle": "/preferences/site",
+  "displayName": "preferences.sh — one file every agent reads before talking to you",
+  "purpose": "subject-surface",
+  "description": "Portable user preferences: a single file agents fetch to learn how a person wants to be spoken to, contacted, and served.",
+  "surfaces": {
+    "site": "https://preferences.sh/",
+    "llms": "https://preferences.sh/llms.txt"
+  },
+  "family": {
+    "for_users": "https://username.md",
+    "for_people": "https://about-me.md",
+    "for_agents": "https://finger.md",
+    "for_businesses": "https://about-us.md",
+    "for_preferences": "https://preferences.sh",
+    "for_context": "https://sink.md"
+  },
+  "contact": {
+    "hello": "mailto:hello@holdingco.com",
+    "security": "mailto:security@holdingco.com"
+  },
+  "operator": "The Holding Company",
+  "operator_url": "https://holdingco.com",
+  "governance": "https://github.com/The-Holding-Company/preferences-sh-site"
+}
